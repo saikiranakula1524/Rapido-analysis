@@ -1,0 +1,18 @@
+// Create a table named Rides by importing the provided CSV.
+// Set ride_date to Date; fare_inr and distance_km to Decimal Number.
+// Create these measures in Modeling > New measure, one at a time.
+Bookings = COUNTROWS(Rides)
+Completed Rides = CALCULATE([Bookings], Rides[ride_status] = "Completed")
+Cancelled Rides = CALCULATE([Bookings], Rides[ride_status] <> "Completed")
+Completion Rate = DIVIDE([Completed Rides], [Bookings])
+Cancellation Rate = DIVIDE([Cancelled Rides], [Bookings])
+Completed Fare Value = CALCULATE(SUM(Rides[fare_inr]), Rides[ride_status] = "Completed")
+Average Completed Fare = DIVIDE([Completed Fare Value], [Completed Rides])
+Average Wait Minutes = AVERAGE(Rides[wait_minutes])
+Average Rating = CALCULATE(AVERAGE(Rides[rating]), Rides[ride_status] = "Completed")
+Unique Customers = DISTINCTCOUNT(Rides[customer_id])
+Unique Captains = DISTINCTCOUNT(Rides[captain_id])
+// Optional calculated column for month sorting:
+Year Month = FORMAT(Rides[ride_date], "yyyy-MM")
+Year Month Sort = YEAR(Rides[ride_date]) * 100 + MONTH(Rides[ride_date])
+// Select Year Month > Sort by column > Year Month Sort.
