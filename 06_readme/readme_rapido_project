@@ -1,0 +1,41 @@
+# Rapido-analysis
+
+# Rapido | Ride Operations Analytics (2025–2026)
+
+**Portfolio case study using MySQL, Excel and Power BI.**
+
+> DATA DISCLAIMER: All 12,000 transaction-level records are **synthetic**, generated for learning. They are not obtained from Rapido and cannot establish actual Rapido ride volume, revenue, cancellation rates, city performance or growth. The CSV contains the `data_origin` column to make this explicit. Financial figures quoted separately are sourced public reporting and refer to fiscal years, not this sample.
+
+## Business problem
+Explore ride demand, completion rates, cancellation patterns, booking hours, service mix, customer repeats and completed customer fare value across calendar 2025 and 2026.
+
+## Files
+- `rapido_rides_2025_2026_SYNTHETIC.csv`: 12,000 synthetic rides, full dataset.
+- `Rapido_Excel_Analysis.xlsx`: formatted Excel workbook with 1,500-row sample, 24-month summary, city and ride-type summaries, chart and provenance.
+- `Rapido_MySQL_Queries.sql`: table schema, quality checks and 8 analysis queries.
+- `PowerBI_DAX_Measures.txt`: copy/paste Power BI measures and sort columns.
+- `dashboard_preview.png`: example visual composition based on synthetic dataset, **not** an exported Power BI report.
+
+## Setup
+1. Open Excel workbook and inspect the START HERE sheet and summaries. The raw-data sheet is a sample to keep the file responsive; the CSV is the full source.
+2. In MySQL Workbench, execute CREATE DATABASE and CREATE TABLE from the SQL script. Use Table Data Import Wizard to import CSV into `rides`; confirm columns and types, especially `rating` as nullable decimal. Then run the analysis queries.
+3. In Power BI Desktop, Get Data > Text/CSV, select CSV and Load. Confirm field types. Paste each DAX measure separately using Modeling > New measure.
+4. Build page 1 **Executive Overview**: cards Bookings, Completed Rides, Completion Rate, Completed Fare Value; line chart Year Month vs Bookings; bar chart City vs Bookings; donut Ride Type vs Bookings; slicers Year, City, Ride Type.
+5. Build page 2 **Operations & Service Quality**: cards Cancellation Rate, Average Wait Minutes, Average Rating; column chart booking_hour vs Bookings; matrix City × Ride Type with Bookings, Completion Rate and Completed Fare Value; stacked bar City by ride_status.
+6. Build page 3 **Customer & Growth**: line chart Year Month vs Completed Fare Value; bar chart Ride Type vs Average Completed Fare; cards Unique Customers, Unique Captains; slicers Year and City.
+7. Set theme colors: navy `#14213D`, yellow `#FFCC00`, teal `#13A89E`, background `#F7F9FC`. Format currency as INR and rates as percentages. Label fare as **customer fare value**, never Rapido revenue.
+8. Save as `Rapido_Ride_Analytics.pbix` locally after assembling visuals. A native PBIX file is not included in this package.
+
+## Interview-ready story
+**Problem:** What demand and quality patterns would a mobility operations analyst monitor?
+**My approach:** Created a documented synthetic transaction dataset; checked data quality in SQL; summarized it in Excel; defined consistent DAX KPIs; designed three Power BI report pages.
+**Business use:** Prioritize monitoring of high-cancellation city/service combinations and peak-hour supply, subject to validation against real operational data.
+**Limitations:** Synthetic sample, no causal inference, no real captain payouts or platform revenue, 2026 ends 28 December, fiscal-year reported financials are not directly comparable.
+
+## Reported company context (not used in synthetic KPI calculations)
+Economic Times (21 Jan 2026) reported FY25 operating revenue ~₹934 crore and net loss ~₹258 crore. Source: https://economictimes.indiatimes.com/tech/startups/rapido-fy25-revenue-jumps-44-to-rs-934-crore-loss-narrows-30-to-rs-258-crore/articleshow/126933160.cms
+
+Example public synthetic dataset: https://www.kaggle.com/datasets/vengateshvengat/rapido-all-data
+
+## Suggested resume bullet
+Built a 2025–2026 Rapido-inspired mobility analytics case study using 12,000 clearly labeled synthetic bookings, MySQL KPI queries, Excel summaries and Power BI DAX/dashboard specifications to analyze ride completion, city demand and service mix.
