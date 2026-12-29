@@ -2,40 +2,97 @@
 
 # Rapido | Ride Operations Analytics (2025–2026)
 
-**Portfolio case study using MySQL, Excel and Power BI.**
+# Project Overview
 
-> DATA DISCLAIMER: All 12,000 transaction-level records are **synthetic**, generated for learning. They are not obtained from Rapido and cannot establish actual Rapido ride volume, revenue, cancellation rates, city performance or growth. The CSV contains the `data_origin` column to make this explicit. Financial figures quoted separately are sourced public reporting and refer to fiscal years, not this sample.
+In this project, I analyzed 12,000 sample Rapido ride bookings from 2025 to 2026 using MySQL, Excel, and Power BI.
 
-## Business problem
-Explore ride demand, completion rates, cancellation patterns, booking hours, service mix, customer repeats and completed customer fare value across calendar 2025 and 2026.
+The main goal was to understand booking trends, ride cancellations, customer activity, and the performance of different ride types across cities.
 
-## Files
-- `rapido_rides_2025_2026_SYNTHETIC.csv`: 12,000 synthetic rides, full dataset.
-- `Rapido_Excel_Analysis.xlsx`: formatted Excel workbook with 1,500-row sample, 24-month summary, city and ride-type summaries, chart and provenance.
-- `Rapido_MySQL_Queries.sql`: table schema, quality checks and 8 analysis queries.
-- `PowerBI_DAX_Measures.txt`: copy/paste Power BI measures and sort columns.
-- `dashboard_preview.png`: example visual composition based on synthetic dataset, **not** an exported Power BI report.
+Note: This project uses synthetic data created for practice and portfolio purposes. It is not actual Rapido company data.
 
-## Setup
-1. Open Excel workbook and inspect the START HERE sheet and summaries. The raw-data sheet is a sample to keep the file responsive; the CSV is the full source.
-2. In MySQL Workbench, execute CREATE DATABASE and CREATE TABLE from the SQL script. Use Table Data Import Wizard to import CSV into `rides`; confirm columns and types, especially `rating` as nullable decimal. Then run the analysis queries.
-3. In Power BI Desktop, Get Data > Text/CSV, select CSV and Load. Confirm field types. Paste each DAX measure separately using Modeling > New measure.
-4. Build page 1 **Executive Overview**: cards Bookings, Completed Rides, Completion Rate, Completed Fare Value; line chart Year Month vs Bookings; bar chart City vs Bookings; donut Ride Type vs Bookings; slicers Year, City, Ride Type.
-5. Build page 2 **Operations & Service Quality**: cards Cancellation Rate, Average Wait Minutes, Average Rating; column chart booking_hour vs Bookings; matrix City × Ride Type with Bookings, Completion Rate and Completed Fare Value; stacked bar City by ride_status.
-6. Build page 3 **Customer & Growth**: line chart Year Month vs Completed Fare Value; bar chart Ride Type vs Average Completed Fare; cards Unique Customers, Unique Captains; slicers Year and City.
-7. Set theme colors: navy `#14213D`, yellow `#FFCC00`, teal `#13A89E`, background `#F7F9FC`. Format currency as INR and rates as percentages. Label fare as **customer fare value**, never Rapido revenue.
-8. Save as `Rapido_Ride_Analytics.pbix` locally after assembling visuals. A native PBIX file is not included in this package.
+#Tools Used
+MySQL: Data cleaning, validation, and analysis.
+Excel: Data analysis, pivot tables, and charts.
+Power BI: Interactive dashboards and KPI tracking.
+DAX: Creating measures for dashboard calculations.
 
-## Interview-ready story
-**Problem:** What demand and quality patterns would a mobility operations analyst monitor?
-**My approach:** Created a documented synthetic transaction dataset; checked data quality in SQL; summarized it in Excel; defined consistent DAX KPIs; designed three Power BI report pages.
-**Business use:** Prioritize monitoring of high-cancellation city/service combinations and peak-hour supply, subject to validation against real operational data.
-**Limitations:** Synthetic sample, no causal inference, no real captain payouts or platform revenue, 2026 ends 28 December, fiscal-year reported financials are not directly comparable.
+#Dataset
 
-## Reported company context (not used in synthetic KPI calculations)
-Economic Times (21 Jan 2026) reported FY25 operating revenue ~₹934 crore and net loss ~₹258 crore. Source: https://economictimes.indiatimes.com/tech/startups/rapido-fy25-revenue-jumps-44-to-rs-934-crore-loss-narrows-30-to-rs-258-crore/articleshow/126933160.cms
+The dataset contains 12,000 ride booking records from 2025 to December 2026.
 
-Example public synthetic dataset: https://www.kaggle.com/datasets/vengateshvengat/rapido-all-data
+Some of the important columns include:
 
-## Suggested resume bullet
-Built a 2025–2026 Rapido-inspired mobility analytics case study using 12,000 clearly labeled synthetic bookings, MySQL KPI queries, Excel summaries and Power BI DAX/dashboard specifications to analyze ride completion, city demand and service mix.
+Booking ID
+Customer ID
+Captain ID
+City
+Ride Type
+Booking Date and Time
+Ride Status
+Fare Amount
+Waiting Time
+Customer Rating
+
+#Analysis Performed
+
+I focused on the following areas:
+
+Total bookings and completed rides.
+Ride completion and cancellation rates.
+Booking trends across different months.
+Cities with the highest number of bookings.
+Most frequently booked ride types.
+Peak booking hours.
+Average customer ratings and waiting times.
+Customer activity and repeat bookings.
+Total fare value from completed rides.
+
+#Power BI Dashboard
+
+I organized the dashboard into three pages.
+
+###1. Executive Overview
+Total Bookings
+Completed Rides
+Completion Rate
+Completed Fare Value
+Monthly Booking Trends
+City-wise Bookings
+Ride Type Distribution
+
+###2. Operations Analysis
+Cancellation Rate
+Average Waiting Time
+Average Customer Rating
+Peak Booking Hours
+Ride Status by City
+City and Ride Type Performance
+
+###3. Customer Analysis
+Unique Customers
+Unique Captains
+Completed Fare Trends
+Average Fare by Ride Type
+
+##Project Files
+        ####File	                                #####Description
+rapido_rides_2025_2026_SYNTHETIC.csv	    Complete dataset containing 12,000 records
+Rapido_Excel_Analysis.xlsx	              Excel analysis and summary charts
+Rapido_MySQL_Queries.sql	                SQL queries used for analysis
+PowerBI_DAX_Measures.txt	                DAX measures used for Power BI
+dashboard_preview.png	                    Sample dashboard design
+
+##How to Use
+Download the project files.
+Open the Excel workbook to explore the data summaries.
+Import the CSV file into MySQL and run the SQL queries.
+Import the CSV into Power BI.
+Use the provided DAX measures to create the dashboard.
+
+#Conclusion
+
+This project helped me practice working with a larger dataset and improve my skills in SQL, Excel, and Power BI.
+
+I focused on understanding booking patterns, ride cancellations, customer activity, and how dashboards can be used to monitor business performance.
+
+The analysis is based on synthetic data, so the results are for learning purposes and do not represent Rapido's actual business performance.
